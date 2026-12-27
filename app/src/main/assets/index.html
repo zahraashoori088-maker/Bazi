@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>ذهن‌سرعت</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"><span></span><span></span><span></span></div>
+
+<!-- MENU -->
+<section id="menu" class="screen active">
+  <div class="logo">
+    <div class="bolt">⚡</div>
+    <h1>ذهن‌سرعت</h1>
+    <p class="tag">مهارت · سرعت · ذهن</p>
+  </div>
+  <div class="btns">
+    <button class="btn primary" data-go="modes">▶ شروع بازی</button>
+    <button class="btn" data-go="records">🏆 رکوردها</button>
+    <button class="btn" id="btnUpdate">⬇ به‌روزرسانی</button>
+    <button class="btn" data-go="about">ℹ درباره</button>
+  </div>
+  <button id="sndToggle" class="chip">🔊 صدا روشن</button>
+</section>
+
+<!-- MODES -->
+<section id="modes" class="screen">
+  <header class="top"><button class="back" data-go="menu">→</button><h2>انتخاب حالت</h2></header>
+  <div class="modes">
+    <button class="mode" data-mode="stroop" style="--c1:#ff4fd8;--c2:#7b2ff7">
+      <span class="ico">🎨</span><b>رنگ و کلمه</b><small>رنگِ نوشته را بزن، نه معنی کلمه را!</small><em class="best" data-best="stroop"></em>
+    </button>
+    <button class="mode" data-mode="math" style="--c1:#00e5ff;--c2:#2979ff">
+      <span class="ico">🧮</span><b>حساب سریع</b><small>درست یا غلط؟ هرچه سریع‌تر!</small><em class="best" data-best="math"></em>
+    </button>
+    <button class="mode" data-mode="target" style="--c1:#ffd54f;--c2:#ff6d00">
+      <span class="ico">🎯</span><b>شکار هدف</b><small>هدف‌ها را بزن، از بمب‌ها دوری کن</small><em class="best" data-best="target"></em>
+    </button>
+    <button class="mode" data-mode="mixed" style="--c1:#69f0ae;--c2:#00897b">
+      <span class="ico">🌀</span><b>چالش ترکیبی</b><small>همه چیز با هم، بدون هشدار!</small><em class="best" data-best="mixed"></em>
+    </button>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen">
+  <div class="hud">
+    <button class="back small" id="btnPause">⏸</button>
+    <div class="stat"><small>امتیاز</small><b id="hScore">0</b></div>
+    <div class="stat"><small>ترکیب</small><b id="hCombo">×1</b></div>
+    <div class="stat"><small>سطح</small><b id="hLevel">1</b></div>
+    <div class="lives" id="hLives"></div>
+  </div>
+  <div class="timebar"><div id="hTime"></div></div>
+  <div id="banner" class="banner"></div>
+
+  <div id="stage">
+    <!-- stroop -->
+    <div id="pStroop" class="panel">
+      <p class="hint">رنگِ نوشته کدام است؟</p>
+      <div id="sWord" class="bigword">قرمز</div>
+      <div class="qtimer"><div id="sQT"></div></div>
+      <div id="sBtns" class="colorgrid"></div>
+    </div>
+    <!-- math -->
+    <div id="pMath" class="panel">
+      <p class="hint">این معادله درست است؟</p>
+      <div id="mEq" class="equation">۲ + ۲ = ۴</div>
+      <div class="qtimer"><div id="mQT"></div></div>
+      <div class="tfrow">
+        <button class="tf yes" id="mYes">✔ درست</button>
+        <button class="tf no" id="mNo">✖ غلط</button>
+      </div>
+    </div>
+    <!-- target -->
+    <div id="pTarget" class="panel">
+      <div id="arena"></div>
+    </div>
+  </div>
+  <div id="floaters"></div>
+  <div id="countdown" class="countdown"></div>
+
+  <div id="pauseOv" class="overlay">
+    <div class="card">
+      <h2>توقف</h2>
+      <button class="btn primary" id="btnResume">ادامه</button>
+      <button class="btn" id="btnQuit">خروج به منو</button>
+    </div>
+  </div>
+</section>
+
+<!-- GAME OVER -->
+<section id="over" class="screen">
+  <div class="card big">
+    <h2 id="oTitle">پایان بازی</h2>
+    <div class="final" id="oScore">0</div>
+    <p id="oNew" class="newrec">🏆 رکورد جدید!</p>
+    <div class="ostats">
+      <div><small>بیشترین ترکیب</small><b id="oCombo">0</b></div>
+      <div><small>دقت</small><b id="oAcc">0٪</b></div>
+      <div><small>سطح</small><b id="oLevel">1</b></div>
+    </div>
+    <button class="btn primary" id="btnAgain">↻ دوباره</button>
+    <button class="btn" data-go="modes">حالت دیگر</button>
+    <button class="btn" data-go="menu">منوی اصلی</button>
+  </div>
+</section>
+
+<!-- RECORDS -->
+<section id="records" class="screen">
+  <header class="top"><button class="back" data-go="menu">→</button><h2>رکوردها</h2></header>
+  <div class="tabs" id="recTabs">
+    <button data-r="stroop" class="on">رنگ و کلمه</button>
+    <button data-r="math">حساب</button>
+    <button data-r="target">هدف</button>
+    <button data-r="mixed">ترکیبی</button>
+  </div>
+  <ol id="recList" class="reclist"></ol>
+  <button class="btn ghost" id="btnReset">پاک کردن رکوردها</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="screen">
+  <header class="top"><button class="back" data-go="menu">→</button><h2>درباره</h2></header>
+  <div class="card">
+    <div class="bolt">⚡</div>
+    <h2>ذهن‌سرعت</h2>
+    <p>نسخه: <b id="verName">—</b></p>
+    <p class="muted">بازی‌ای برای تمرین تمرکز، سرعت عمل و مهارت.<br>هر دور ۶۰ ثانیه است و هرچه جلوتر بروید سخت‌تر می‌شود.<br>پاسخ‌های درست پشت‌سرهم «ترکیب» می‌سازند و امتیاز را چند برابر می‌کنند.</p>
+    <p class="muted">برای دریافت نسخه جدید از گزینه «به‌روزرسانی» در منو استفاده کنید.</p>
+  </div>
+</section>
+
+<div id="toast"></div>
+<script src="game.js"></script>
+</body>
+</html>
